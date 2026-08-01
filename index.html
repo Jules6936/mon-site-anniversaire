@@ -2352,7 +2352,7 @@ Merci d'être exactement qui tu es.`;
             "je veux dire : Une soirée entière à ne rien faire, juste être ensemble.",
             "Un message qui m'a fait sourire toute la journée: Bb je suis à Cotonou",
             "Notre petit qui es parti a cause d'une fausse couche.",
-            "Trop de chose à dire."
+            "Tu te rapelle le jour où tu m'as dit que tu m'aimais ?"
         ];
         const canopy = document.getElementById('tree-canopy');
         const treeMsg = document.getElementById('tree-msg');
@@ -2382,7 +2382,7 @@ Merci d'être exactement qui tu es.`;
            ============================================================ */
         const bookPages = [
             { title: "Page 1", text: "Il était une fois deux personnes qui allaient écrire, sans le savoir, la plus belle histoire de leur vie." },
-            { title: "Page 2", text: "Un souvenir à personnaliser : le jour, le lieu, ce que tu as ressenti la première fois que tu l'as vue." },
+            { title: "Page 2", text: "Je te cache un truc que je t'es dit indirectement et j'espère que tu me pardonneras et que tu accepteras si un jour tu le découvre." },
             { title: "Page 3", text: "Les petits riens du quotidien qui, mis bout à bout, sont devenus l'essentiel." },
             { title: "Page 4", text: "Les rires, les silences complices, les projets murmurés à deux." },
             { title: "Page 5", text: "Et aujourd'hui, une page de plus s'écrit - la plus belle, celle de son anniversaire." }
@@ -2518,7 +2518,7 @@ Merci d'être exactement qui tu es.`;
             music.muted = false; music.play().catch(() => { });
             musicBtn.classList.remove('paused');
             surpriseMsg.classList.remove('show');
-            void surpriseMsg.offsetWidth; /* reset transition so it replays each click */
+            void surpriseMsg.offsetWidth; 
             setTimeout(() => surpriseMsg.classList.add('show'), 400);
         });
         function launchConfetti() {
