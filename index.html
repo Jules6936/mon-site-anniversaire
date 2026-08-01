@@ -1,0 +1,2629 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pour Toi, Mon Amour ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+    <style>
+        
+        :root {
+            --rose: #f3c9cf;
+            --rose-deep: #e2a3ac;
+            --ivoire: #fff9f4;
+            --or: #d4af37;
+            --or-light: #f3dfa0;
+            --bordeaux: #6b0f1a;
+            --bordeaux-deep: #3c060d;
+            --nuit: #170810;
+            --nuit-2: #2a0f1b;
+            --text-dark: #3a1420;
+            --shadow-soft: 0 20px 60px rgba(107, 15, 26, 0.15);
+            --ease: cubic-bezier(.22, 1, .36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--ivoire);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        h1,
+        h2,
+        h3,
+        .display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ::selection {
+            background: var(--or-light);
+            color: var(--bordeaux-deep);
+        }
+
+        /* Custom cursor (petit cœur) */
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 22px;
+            height: 22px;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: transform .15s var(--ease), opacity .3s;
+            opacity: 0;
+        }
+
+        #cursor svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 6px rgba(107, 15, 26, .5));
+        }
+
+        @media (hover:none) {
+            #cursor {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        
+        .bg-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #blob1 {
+            top: -10%;
+            left: -8%;
+            width: 36vw;
+            height: 36vw;
+            background: radial-gradient(circle, var(--rose), transparent 70%);
+            opacity: .5;
+        }
+
+        #blob2 {
+            top: 35%;
+            right: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, var(--or-light), transparent 70%);
+            opacity: .32;
+        }
+
+        #blob3 {
+            bottom: -8%;
+            left: 20%;
+            width: 32vw;
+            height: 32vw;
+            background: radial-gradient(circle, var(--rose-deep), transparent 70%);
+            opacity: .28;
+        }
+
+        
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            letter-spacing: .04em;
+            padding: 1rem 2.4rem;
+            border-radius: 999px;
+            border: 1px solid var(--or);
+            background: linear-gradient(135deg, var(--bordeaux), var(--bordeaux-deep));
+            color: var(--or-light);
+            cursor: none;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(107, 15, 26, .35);
+            transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 16px 40px rgba(107, 15, 26, .5);
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(243, 223, 160, .5), transparent);
+            transform: translateX(-120%);
+            transition: transform .7s var(--ease);
+        }
+
+        .btn:hover::before {
+            transform: translateX(120%);
+        }
+
+        /* ============================================================
+   0. ÉCRAN CODE D'ACCÈS
+   ============================================================ */
+        #gate {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            background: radial-gradient(circle at 50% 30%, var(--nuit-2), var(--nuit) 75%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1.6rem;
+            transition: opacity 1s var(--ease), visibility 1s;
+        }
+
+        #gate.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #gate .gate-heart {
+            width: 54px;
+            height: 54px;
+            color: var(--or);
+            animation: pulseHeart 2.4s ease-in-out infinite;
+        }
+
+        #gate h2 {
+            color: var(--rose);
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            text-align: center;
+            padding: 0 1.5rem;
+        }
+
+        #gate p {
+            color: var(--or-light);
+            opacity: .8;
+            font-size: 1.05rem;
+        }
+
+        #gate-form {
+            display: flex;
+            gap: .6rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0 1.5rem;
+        }
+
+        #gate-input {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(212, 175, 55, .4);
+            border-radius: 999px;
+            padding: .9rem 1.4rem;
+            color: var(--ivoire);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            letter-spacing: .3em;
+            text-align: center;
+            width: 220px;
+            outline: none;
+        }
+
+        #gate-input:focus {
+            border-color: var(--or);
+        }
+
+        #gate-error {
+            color: #e08a8a;
+            font-size: .95rem;
+            height: 1.2rem;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        #gate-error.show {
+            opacity: 1;
+        }
+
+        /* ============================================================
+   1. PAGE DE CHARGEMENT
+   ============================================================ */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(160deg, var(--nuit), var(--bordeaux-deep) 120%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.8rem;
+            transition: clip-path 1.4s var(--ease), visibility 1.4s;
+        }
+
+        #loader.open {
+            clip-path: inset(0 0 100% 0);
+            visibility: hidden;
+        }
+
+        #loader .loader-title {
+            color: var(--rose);
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            letter-spacing: .08em;
+            text-align: center;
+            opacity: 0;
+            animation: fadeUp 1s .2s forwards;
+        }
+
+        #loader-hearts {
+            display: flex;
+            gap: .5rem;
+        }
+
+        #loader-hearts svg {
+            width: 26px;
+            height: 26px;
+            color: var(--or);
+            opacity: 0;
+            transform: scale(.4);
+            animation: heartPop 1.2s var(--ease) forwards;
+        }
+
+        #loader-hearts svg:nth-child(1) {
+            animation-delay: .4s;
+        }
+
+        #loader-hearts svg:nth-child(2) {
+            animation-delay: .6s;
+        }
+
+        #loader-hearts svg:nth-child(3) {
+            animation-delay: .8s;
+        }
+
+        #loader-hearts svg:nth-child(4) {
+            animation-delay: 1s;
+        }
+
+        #loader-hearts svg:nth-child(5) {
+            animation-delay: 1.2s;
+        }
+
+        #loader-bar-track {
+            width: min(320px, 70vw);
+            height: 2px;
+            background: rgba(243, 223, 160, .2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        #loader-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--or), var(--rose));
+            transition: width .3s linear;
+        }
+
+        #loader-pct {
+            color: var(--or-light);
+            font-family: 'Playfair Display', serif;
+            font-size: .85rem;
+            letter-spacing: .2em;
+            opacity: .75;
+        }
+
+        @keyframes heartPop {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseHeart {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+        }
+
+        /* ============================================================
+   Effets ambiants globaux : particules / pétales / cœurs / papillons
+   ============================================================ */
+        .fx-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -40px;
+            font-size: 18px;
+            opacity: .85;
+            animation: fall linear infinite;
+            color: var(--rose-deep);
+            will-change: transform;
+        }
+
+        .heart-float {
+            position: absolute;
+            bottom: -40px;
+            font-size: 14px;
+            opacity: .7;
+            animation: rise linear infinite;
+            color: var(--bordeaux);
+            will-change: transform;
+        }
+
+        .butterfly {
+            position: absolute;
+            font-size: 20px;
+            animation: flutter ease-in-out infinite;
+            will-change: transform;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .15));
+        }
+
+        .spark {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--or-light);
+            opacity: 0;
+            animation: sparkle ease-in-out infinite;
+            box-shadow: 0 0 6px 1px var(--or-light);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-5vh) translateX(0) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(105vh) translateX(var(--drift, 40px)) rotate(360deg);
+            }
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) translateX(0) scale(.8);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: .7;
+            }
+
+            90% {
+                opacity: .5;
+            }
+
+            100% {
+                transform: translateY(-105vh) translateX(var(--drift, 30px)) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes flutter {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(-8deg);
+            }
+
+            25% {
+                transform: translate(30px, -24px) rotate(8deg);
+            }
+
+            50% {
+                transform: translate(60px, 4px) rotate(-6deg);
+            }
+
+            75% {
+                transform: translate(30px, -16px) rotate(10deg);
+            }
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(.4);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+
+        /* ============================================================
+   Musique
+   ============================================================ */
+        #music-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 500;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 249, 244, .85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--or);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: none;
+            box-shadow: var(--shadow-soft);
+            transition: transform .3s var(--ease);
+        }
+
+        #music-toggle:hover {
+            transform: scale(1.08);
+        }
+
+        #music-toggle svg {
+            width: 22px;
+            height: 22px;
+            color: var(--bordeaux);
+        }
+
+        #music-toggle .bars {
+            display: flex;
+            gap: 2px;
+            align-items: flex-end;
+            height: 18px;
+        }
+
+        #music-toggle .bars span {
+            width: 3px;
+            background: var(--bordeaux);
+            border-radius: 2px;
+            animation: bar 1s ease-in-out infinite;
+        }
+
+        #music-toggle.paused .bars span {
+            animation-play-state: paused;
+            height: 4px !important;
+        }
+
+        #music-toggle .bars span:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        #music-toggle .bars span:nth-child(2) {
+            animation-delay: .2s;
+        }
+
+        #music-toggle .bars span:nth-child(3) {
+            animation-delay: .4s;
+        }
+
+        @keyframes bar {
+
+            0%,
+            100% {
+                height: 5px;
+            }
+
+            50% {
+                height: 18px;
+            }
+        }
+
+        /* ============================================================
+   Sections génériques
+   ============================================================ */
+        section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-pad {
+            padding: min(7vh, 72px) 6vw;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            color: var(--bordeaux);
+            margin-bottom: .5rem;
+            text-shadow: 0 2px 24px rgba(212, 175, 55, .18);
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #8a3540;
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 2.4rem;
+            opacity: .9;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .9rem;
+            letter-spacing: .35em;
+            text-transform: uppercase;
+            font-size: .75rem;
+            color: var(--or);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: .8rem;
+        }
+
+        .eyebrow::before,
+        .eyebrow::after {
+            content: "";
+            width: 34px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--or));
+        }
+
+        .eyebrow::after {
+            background: linear-gradient(90deg, var(--or), transparent);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s var(--ease), transform 1s var(--ease);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal.zoom {
+            transform: scale(.85);
+        }
+
+        .reveal.zoom.in {
+            transform: scale(1);
+        }
+
+        /* ============================================================
+   2. HERO
+   ============================================================ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 0%, var(--rose) 0%, var(--ivoire) 55%);
+            padding: 2rem;
+        }
+
+        #hero-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, .25), transparent 60%);
+            animation: glowPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                opacity: .5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .hero-eyebrow {
+            letter-spacing: .4em;
+            color: var(--or);
+            text-transform: uppercase;
+            font-size: .8rem;
+            margin-bottom: 1.4rem;
+            opacity: 0;
+            animation: fadeUp 1s .3s forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 7vw, 5rem);
+            color: var(--bordeaux);
+            line-height: 1.1;
+            font-weight: 900;
+            opacity: 0;
+            animation: fadeUp 1.1s .5s forwards;
+        }
+
+        .hero-title .heart-inline {
+            color: var(--bordeaux);
+            display: inline-block;
+            animation: pulseHeart 1.8s ease-in-out infinite;
+        }
+
+        .hero-text {
+            max-width: 640px;
+            margin: 2rem auto 0;
+            font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+            color: var(--text-dark);
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeUp 1.1s .9s forwards;
+        }
+
+        .hero-text strong {
+            color: var(--bordeaux);
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        #hero .btn {
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeUp 1.1s 1.3s forwards;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--bordeaux);
+            opacity: .6;
+            font-size: .8rem;
+            letter-spacing: .2em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .4rem;
+        }
+
+        .scroll-hint .line {
+            width: 1px;
+            height: 34px;
+            background: var(--bordeaux);
+            animation: scrollLine 1.8s ease-in-out infinite;
+        }
+
+        @keyframes scrollLine {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top;
+            }
+
+            50% {
+                transform: scaleY(1);
+                transform-origin: top;
+            }
+
+            51% {
+                transform-origin: bottom;
+            }
+
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+        }
+
+        /* ============================================================
+   3. NOTRE HISTOIRE — timeline
+   ============================================================ */
+        #histoire {
+            background: var(--ivoire);
+        }
+
+        .timeline {
+            max-width: 780px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(var(--or), var(--rose), var(--or));
+        }
+
+        @media(min-width:800px) {
+            .timeline::before {
+                left: 50%;
+                transform: translateX(-1px);
+            }
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 2.4rem;
+            padding-left: 64px;
+        }
+
+        @media(min-width:800px) {
+            .tl-item {
+                width: 50%;
+                padding-left: 0;
+            }
+
+            .tl-item:nth-child(odd) {
+                padding-right: 60px;
+                text-align: right;
+            }
+
+            .tl-item:nth-child(even) {
+                margin-left: 50%;
+                padding-left: 60px;
+            }
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: 14px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--or-light), var(--or));
+            box-shadow: 0 0 0 6px rgba(212, 175, 55, .15);
+        }
+
+        @media(min-width:800px) {
+            .tl-item:nth-child(odd) .tl-dot {
+                right: -11px;
+                left: auto;
+            }
+
+            .tl-item:nth-child(even) .tl-dot {
+                left: -11px;
+            }
+        }
+
+        .tl-card {
+            background: #fff;
+            border: 1px solid rgba(212, 175, 55, .25);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            box-shadow: var(--shadow-soft);
+            transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+        }
+
+        .tl-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 26px 60px rgba(107, 15, 26, .22);
+        }
+
+        .tl-date {
+            color: var(--or);
+            font-family: 'Playfair Display', serif;
+            font-size: .85rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            margin-bottom: .4rem;
+            display: block;
+        }
+
+        .tl-card h3 {
+            color: var(--bordeaux);
+            font-size: 1.5rem;
+            margin-bottom: .5rem;
+        }
+
+        .tl-card p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            opacity: .9;
+        }
+
+        /* ============================================================
+   4. GALERIE — 5 photos thématiques
+   ============================================================ */
+        #galerie {
+            background: linear-gradient(180deg, var(--ivoire), #fdf1ee);
+        }
+
+        .gallery-grid {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: grid;
+            gap: 2.4rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            align-items: start;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: none;
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(212, 175, 55, .3);
+            transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 70px rgba(107, 15, 26, .28);
+        }
+
+        .photo-card::after {
+            content: "❤";
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(23, 8, 16, .35);
+            backdrop-filter: blur(4px);
+            color: var(--or-light);
+            font-size: .9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+            z-index: 2;
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            background: var(--rose);
+            margin: 10px 10px 0;
+            border-radius: 14px;
+            width: calc(100% - 20px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .8s var(--ease);
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .photo-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: .6rem;
+            background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+            color: var(--ivoire);
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .photo-fallback svg {
+            width: 34px;
+            height: 34px;
+            opacity: .85;
+        }
+
+        .photo-fallback span {
+            font-size: .85rem;
+            font-family: 'Playfair Display', serif;
+            opacity: .9;
+        }
+
+        .photo-caption {
+            padding: 1.4rem 1.6rem 1.7rem;
+            text-align: left;
+        }
+
+        .photo-tag {
+            display: inline-block;
+            font-size: .68rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--bordeaux-deep);
+            background: var(--or-light);
+            padding: .32rem .85rem;
+            border-radius: 999px;
+            margin-bottom: .7rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .photo-caption h3 {
+            color: var(--bordeaux);
+            font-size: 1.25rem;
+            margin-bottom: .4rem;
+            line-height: 1.25;
+        }
+
+        .photo-caption p {
+            color: var(--text-dark);
+            opacity: .85;
+            font-size: 1rem;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* ============================================================
+   5. COMPTEUR D'AMOUR
+   ============================================================ */
+        #compteur {
+            background: linear-gradient(160deg, var(--bordeaux-deep), var(--bordeaux));
+            color: var(--ivoire);
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #compteur .section-title,
+        #compteur .section-sub {
+            color: var(--or-light);
+        }
+
+        #compteur .section-sub {
+            color: var(--rose);
+        }
+
+        .counter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.6rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .counter-box {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(212, 175, 55, .3);
+            border-radius: 20px;
+            padding: 1.8rem 1.4rem;
+            min-width: 130px;
+            flex: 1 1 130px;
+            backdrop-filter: blur(6px);
+            transition: transform .4s var(--ease), border-color .4s var(--ease);
+        }
+
+        .counter-box:hover {
+            transform: translateY(-4px);
+            border-color: var(--or);
+        }
+
+        .counter-heart {
+            color: var(--or);
+            font-size: 1rem;
+            margin-bottom: .5rem;
+            opacity: .85;
+        }
+
+        .counter-num {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 3.4rem);
+            color: var(--or-light);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .counter-label {
+            margin-top: .6rem;
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            font-size: .75rem;
+            color: var(--rose);
+        }
+
+        /* ============================================================
+   6. LETTRE D'AMOUR
+   ============================================================ */
+        #lettre {
+            background: var(--ivoire);
+        }
+
+        .envelope-wrap {
+            max-width: 640px;
+            margin: 0 auto;
+            perspective: 1400px;
+        }
+
+        .envelope {
+            position: relative;
+            background: linear-gradient(160deg, #fff, #fdf3ea);
+            border-radius: 14px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(212, 175, 55, .35);
+            min-height: 340px;
+            cursor: none;
+            overflow: hidden;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 0;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-top: 130px solid var(--rose-deep);
+            transform-origin: top;
+            transition: transform 1s var(--ease);
+            z-index: 3;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-seal {
+            position: absolute;
+            top: 96px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--or-light), var(--or));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+            transition: opacity .4s;
+        }
+
+        .envelope.open .envelope-seal {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-seal svg {
+            width: 20px;
+            height: 20px;
+            color: var(--bordeaux-deep);
+        }
+
+        .envelope-hint {
+            position: absolute;
+            bottom: 1.4rem;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: var(--bordeaux);
+            opacity: .7;
+            font-family: 'Playfair Display', serif;
+            font-size: .85rem;
+            letter-spacing: .1em;
+            transition: opacity .4s;
+        }
+
+        .envelope.open .envelope-hint {
+            opacity: 0;
+        }
+
+        .letter-paper {
+            padding: 3.4rem 2.2rem 2.4rem;
+        }
+
+        .letter-text {
+            font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+            line-height: 1.9;
+            color: var(--text-dark);
+            min-height: 220px;
+            white-space: pre-wrap;
+        }
+
+        .letter-cursor {
+            display: inline-block;
+            width: 2px;
+            background: var(--bordeaux);
+            animation: blink 1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .letter-signature {
+            margin-top: 1.6rem;
+            text-align: right;
+            font-size: 2.2rem;
+            color: var(--bordeaux);
+            opacity: 0;
+            transition: opacity 1s var(--ease);
+        }
+
+        .letter-signature.show {
+            opacity: 1;
+        }
+
+        /* ============================================================
+   7. CIEL ÉTOILÉ INTERACTIF
+   ============================================================ */
+        #ciel {
+            background: radial-gradient(ellipse at 50% -10%, var(--nuit-2), var(--nuit) 70%);
+            color: var(--ivoire);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #ciel .section-title {
+            color: var(--or-light);
+        }
+
+        #ciel .section-sub {
+            color: var(--rose);
+        }
+
+        #star-field {
+            position: relative;
+            max-width: 1100px;
+            height: 520px;
+            margin: 0 auto;
+        }
+
+        .star {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--or-light);
+            border-radius: 50%;
+            cursor: none;
+            box-shadow: 0 0 8px 2px rgba(243, 223, 160, .7);
+            animation: twinkle ease-in-out infinite;
+            transition: transform .3s;
+        }
+
+        .star:hover {
+            transform: scale(1.8);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: .35;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .star-msg {
+            position: fixed;
+            z-index: 600;
+            max-width: 260px;
+            background: rgba(255, 249, 244, .97);
+            color: var(--bordeaux-deep);
+            padding: 1rem 1.3rem;
+            border-radius: 14px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            line-height: 1.5;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+            opacity: 0;
+            transform: translateY(10px) scale(.9);
+            transition: opacity .35s var(--ease), transform .35s var(--ease);
+            pointer-events: none;
+            border: 1px solid var(--or);
+        }
+
+        .star-msg.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* ============================================================
+   8. ARBRE DE NOTRE AMOUR
+   ============================================================ */
+        #arbre {
+            background: linear-gradient(180deg, #fdf1ee, var(--ivoire));
+            text-align: center;
+        }
+
+        .tree-wrap {
+            position: relative;
+            max-width: 640px;
+            height: 520px;
+            margin: 0 auto;
+            perspective: 900px;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 34px;
+            height: 220px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #5a3420, #7a4a2c, #5a3420);
+            border-radius: 10px 10px 4px 4px;
+        }
+
+        .tree-branch {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            width: 120px;
+            height: 10px;
+            background: #6a4128;
+            border-radius: 10px;
+            transform-origin: left center;
+        }
+
+        .tree-canopy {
+            position: absolute;
+            bottom: 170px;
+            left: 50%;
+            width: 420px;
+            height: 340px;
+            transform: translateX(-50%);
+        }
+
+        .leaf-heart {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            color: var(--bordeaux);
+            cursor: none;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .15));
+            animation: leafSway ease-in-out infinite;
+            transition: transform .3s var(--ease);
+        }
+
+        .leaf-heart:hover {
+            transform: scale(1.4) rotate(8deg);
+            color: var(--or);
+        }
+
+        @keyframes leafSway {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-4deg);
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(4deg);
+            }
+        }
+
+        .tree-msg {
+            max-width: 420px;
+            margin: 1.6rem auto 0;
+            background: #fff;
+            border: 1px solid rgba(212, 175, 55, .3);
+            border-radius: 16px;
+            padding: 1.4rem 1.8rem;
+            box-shadow: var(--shadow-soft);
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            min-height: 70px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity .4s var(--ease), transform .4s var(--ease);
+        }
+
+        .tree-msg.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tree-hint {
+            color: var(--rose-deep);
+            font-style: italic;
+            margin-top: 1rem;
+        }
+
+        /* ============================================================
+   9. LIVRE INTERACTIF
+   ============================================================ */
+        #livre {
+            background: var(--ivoire);
+            text-align: center;
+        }
+
+        .book-wrap {
+            max-width: 460px;
+            margin: 0 auto;
+            perspective: 1600px;
+        }
+
+        .book {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+        }
+
+        .book-page {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, #fff, #fdf3ea);
+            border: 1px solid rgba(212, 175, 55, .35);
+            border-radius: 6px 14px 14px 6px;
+            box-shadow: 0 20px 50px rgba(107, 15, 26, .2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2.4rem 2rem;
+            backface-visibility: hidden;
+            transform-origin: left center;
+            transition: transform 1s var(--ease);
+        }
+
+        .book-page .page-num {
+            position: absolute;
+            bottom: 1rem;
+            right: 1.4rem;
+            color: var(--or);
+            font-size: .8rem;
+        }
+
+        .book-page h3 {
+            color: var(--bordeaux);
+            font-size: 1.5rem;
+            margin-bottom: .8rem;
+        }
+
+        .book-page p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+        }
+
+        .book-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 1.8rem;
+        }
+
+        .book-nav button {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid var(--or);
+            background: #fff;
+            color: var(--bordeaux);
+            cursor: none;
+            font-size: 1.2rem;
+            transition: transform .3s var(--ease), background .3s;
+        }
+
+        .book-nav button:hover {
+            background: var(--rose);
+            transform: scale(1.1);
+        }
+
+        .book-nav button:disabled {
+            opacity: .3;
+            pointer-events: none;
+        }
+
+        /* ============================================================
+   10. 100 RAISONS
+   ============================================================ */
+        #raisons {
+            background: linear-gradient(180deg, var(--ivoire), #fdf1ee);
+        }
+
+        .reasons-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .reason-card {
+            aspect-ratio: 1/1;
+            perspective: 800px;
+            cursor: none;
+        }
+
+        .reason-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform .7s var(--ease);
+        }
+
+        .reason-card:hover .reason-inner,
+        .reason-card.flipped .reason-inner {
+            transform: rotateY(180deg);
+        }
+
+        .reason-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(107, 15, 26, .15);
+        }
+
+        .reason-front {
+            background: linear-gradient(150deg, var(--bordeaux), var(--bordeaux-deep));
+            color: var(--or-light);
+            flex-direction: column;
+            gap: .4rem;
+            border: 1px solid rgba(212, 175, 55, .5);
+        }
+
+        .reason-front .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+        }
+
+        .reason-front span {
+            font-size: .7rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            opacity: .7;
+        }
+
+        .reason-back {
+            background: #fff;
+            border: 1px solid var(--or);
+            color: var(--text-dark);
+            transform: rotateY(180deg);
+            font-size: 1.02rem;
+            line-height: 1.4;
+        }
+
+        /* ============================================================
+   11. SURPRISE
+   ============================================================ */
+        #surprise {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(ellipse at 50% 50%, var(--rose), var(--ivoire) 70%);
+            position: relative;
+            overflow: hidden;
+            padding: 3rem 1.5rem;
+        }
+
+        #surprise-btn {
+            font-size: 1.3rem;
+            padding: 1.4rem 3.2rem;
+            position: relative;
+            animation: surpriseGlow 2.2s ease-in-out infinite;
+        }
+
+        @keyframes surpriseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 10px 30px rgba(107, 15, 26, .35);
+            }
+
+            50% {
+                box-shadow: 0 10px 50px rgba(212, 175, 55, .7);
+            }
+        }
+
+        #surprise-message {
+            margin-top: 2.6rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            color: var(--bordeaux);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s var(--ease), transform 1.2s var(--ease);
+            max-width: 640px;
+        }
+
+        #surprise-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .confetti-canvas,
+        .fw-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9000;
+        }
+
+        /* ============================================================
+   12. FINALE
+   ============================================================ */
+        #finale {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 50% 30%, var(--nuit-2), var(--nuit) 80%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 1.5rem;
+        }
+
+        #finale-stars {
+            position: absolute;
+            inset: 0;
+        }
+
+        .f-star {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: var(--or-light);
+            border-radius: 50%;
+            opacity: 0;
+            animation: fStarIn 1.5s var(--ease) forwards, twinkle 3s ease-in-out infinite 1.5s;
+            box-shadow: 0 0 6px 1px rgba(243, 223, 160, .8);
+        }
+
+        @keyframes fStarIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .moon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fffdf5, var(--or-light) 60%, var(--or) 100%);
+            box-shadow: 0 0 60px 10px rgba(243, 223, 160, .4);
+            margin-bottom: 2.4rem;
+            opacity: 0;
+            transform: scale(.5);
+            animation: moonIn 1.6s var(--ease) 1s forwards;
+        }
+
+        @keyframes moonIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        #finale-text {
+            color: var(--rose);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            opacity: 0;
+            animation: fadeUp 1.4s 2.6s forwards;
+        }
+
+        #finale-sub {
+            color: var(--or-light);
+            opacity: 0;
+            margin-top: 1rem;
+            font-style: italic;
+            font-size: 1.2rem;
+            animation: fadeUp 1.4s 3.1s forwards;
+        }
+
+        /* ============================================================
+   FOOTER
+   ============================================================ */
+        footer {
+            background: var(--nuit);
+            color: var(--rose);
+            text-align: center;
+            padding: 3.4rem 1.5rem;
+        }
+
+        footer .script {
+            font-size: 2.4rem;
+            color: var(--or-light);
+            display: block;
+            margin-bottom: .6rem;
+        }
+
+        footer p {
+            opacity: .75;
+        }
+
+        /* Responsive tweaks */
+        @media(max-width:640px) {
+            .section-pad {
+                padding: 90px 5vw;
+            }
+
+            .envelope-flap {
+                border-left-width: 130px;
+                border-right-width: 130px;
+                border-top-width: 95px;
+            }
+
+            .tree-wrap {
+                height: 440px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-blob" id="blob1"></div>
+    <div class="bg-blob" id="blob2"></div>
+    <div class="bg-blob" id="blob3"></div>
+
+    <!-- Curseur personnalisé -->
+    <div id="cursor"><svg viewBox="0 0 32 29" fill="currentColor">
+            <path
+                d="M23.6 0c-3 0-5.9 1.6-7.6 4.2C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.7 0 8.4c0 8 10 14.6 14.9 18.9.6.5 1.6.5 2.2 0C22 23 32 16.4 32 8.4 32 3.7 28.2 0 23.6 0z" />
+        </svg></div>
+
+    <!-- ============ 0. CODE D'ACCÈS ============ -->
+    <div id="gate">
+        <svg class="gate-heart" viewBox="0 0 32 29" fill="currentColor">
+            <path
+                d="M23.6 0c-3 0-5.9 1.6-7.6 4.2C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.7 0 8.4c0 8 10 14.6 14.9 18.9.6.5 1.6.5 2.2 0C22 23 32 16.4 32 8.4 32 3.7 28.2 0 23.6 0z" />
+        </svg>
+        <h2 class="display">Perline, ce voyage est privé,<br>rien que pour toi.</h2>
+        <p>Entre notre code secret</p>
+        <form id="gate-form" autocomplete="off">
+            <input id="gate-input" type="password" inputmode="numeric" maxlength="12" placeholder="• • • • • • • •" />
+            <button type="submit" class="btn">Entrer ❤️</button>
+        </form>
+        <div id="gate-error">Ce n'est pas encore le bon code, essaie encore…</div>
+    </div>
+
+    <!-- ============ 1. CHARGEMENT ============ -->
+    <div id="loader">
+        <div class="loader-title display">Chargement de notre histoire…</div>
+        <div id="loader-hearts">
+            <svg viewBox="0 0 32 29" fill="currentColor">
+                <path
+                    d="M23.6 0c-3 0-5.9 1.6-7.6 4.2C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.7 0 8.4c0 8 10 14.6 14.9 18.9.6.5 1.6.5 2.2 0C22 23 32 16.4 32 8.4 32 3.7 28.2 0 23.6 0z" />
+            </svg>
+            <svg viewBox="0 0 32 29" fill="currentColor">
+                <path
+                    d="M23.6 0c-3 0-5.9 1.6-7.6 4.2C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.7 0 8.4c0 8 10 14.6 14.9 18.9.6.5 1.6.5 2.2 0C22 23 32 16.4 32 8.4 32 3.7 28.2 0 23.6 0z" />
+            </svg>
+            <svg viewBox="0 0 32 29" fill="currentColor">
+                <path
+                    d="M23.6 0c-3 0-5.9 1.6-7.6 4.2C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.7 0 8.4c0 8 10 14.6 14.9 18.9.6.5 1.6.5 2.2 0C22 23 32 16.4 32 8.4 32 3.7 28.2 0 23.6 0z" />
+            </svg>
+            <svg viewBox="0 0 32 29" fill="currentColor">
+                <path
+                    d="M23.6 0c-3 0-5.9 1.6-7.6 4.2C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.7 0 8.4c0 8 10 14.6 14.9 18.9.6.5 1.6.5 2.2 0C22 23 32 16.4 32 8.4 32 3.7 28.2 0 23.6 0z" />
+            </svg>
+            <svg viewBox="0 0 32 29" fill="currentColor">
+                <path
+                    d="M23.6 0c-3 0-5.9 1.6-7.6 4.2C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.7 0 8.4c0 8 10 14.6 14.9 18.9.6.5 1.6.5 2.2 0C22 23 32 16.4 32 8.4 32 3.7 28.2 0 23.6 0z" />
+            </svg>
+        </div>
+        <div id="loader-bar-track">
+            <div id="loader-bar"></div>
+        </div>
+        <div id="loader-pct">0%</div>
+    </div>
+
+    
+    <div class="fx-layer" id="fx-layer"></div>
+
+    <!-- Musique -->
+    <audio id="bg-music" loop preload="auto">
+    <source src="dadju-reine.mp3" type="audio/mpeg">
+</audio>
+    <button id="music-toggle" class="paused" aria-label="Musique">
+        <div class="bars"><span></span><span></span><span></span></div>
+    </button>
+
+    <main id="site">
+
+        <!-- ============ 2. HERO ============ -->
+        <section id="hero">
+            <div id="hero-glow"></div>
+            <div class="hero-eyebrow">Une histoire écrite à deux</div>
+            <h1 class="hero-title"><span class="heart-inline">❤️</span> Joyeux Anniversaire Ma Perline <span
+                    class="heart-inline">❤️</span></h1>
+            <p class="hero-text" id="hero-typed"></p>
+            <a href="#histoire" class="btn">Commencer notre voyage ❤️</a>
+            <div class="scroll-hint"><span>défiler</span>
+                <div class="line"></div>
+            </div>
+        </section>
+
+        <!-- ============ 3. NOTRE HISTOIRE ============ -->
+        <section id="histoire" class="section-pad">
+            <div class="eyebrow reveal">Chapitre I</div>
+            <h2 class="section-title reveal">Notre histoire</h2>
+            <p class="section-sub reveal">Chaque instant qui nous a menés jusqu'ici</p>
+            <div class="timeline">
+                <div class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card">
+                        <span class="tl-date">Le premier regard</span>
+                        <h3>Là où tout a commencé</h3>
+                        <p>Un instant tout simple… Mon regard s'est posé sur toi dès ton entrée dans cette voiture
+                            magique. À cet instant, je me suis dit : « Si seulement j'avais l'occasion de discuter avec
+                            elle… ».
+
+                            Pour être honnête, tu avais l'air très sévère au premier abord. Puis j'ai découvert que nous
+                            allions au même endroit, dans la même salle, travailler ensemble sur le même projet.
+                            C'est à ce moment-là que je me suis dit que j'avais peut-être une chance.
+                            J'ai alors décidé de t'accompagner jusqu'à Akpakpa Ciné Concorde. Ce trajet nous a permis de
+                            mieux nous connaître. J'ai senti qu'il y avait quelque chose de spécial entre nous, que tout
+                            pouvait bien se passer. Alors, j'ai pris
+                            mon courage à deux mains, je t'ai fait la cour… et, à mon immense bonheur, tu as accepté.
+                        </p>
+                    </div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card">
+                        <span class="tl-date">Le premier "je t'aime"</span>
+                        <h3>Trois mots, un monde entier</h3>
+                        <p>Les mots les plus simples sont parfois les plus sincères. Ce jour-là, je t'ai dit : « Je
+                            t'aime. »
+
+                            Tu m'as simplement regardé, puis tu m'as répondu :
+                            « Moi aussi. » C'était dit avec beaucoup de simplicité, mais cela a
+                            suffi à remplir mon cœur de bonheur.
+                            Ce moment restera gravé en moi pour toujours.</em></p>
+                    </div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card">
+                        <span class="tl-date">Un souvenir précieux</span>
+                        <h3>Ce jour que je n'oublierai jamais</h3>
+                        <p>Je n'oublierai jamais le jour où nous nous sommes donné nos surnoms : Rhu et Qualbi. C'était
+                            un moment unique, rempli de complicité et de tendresse.
+
+                            Mais, deux jours plus tard… tu m'as bloqué.
+
+                            Je ne te cache pas que ce fut une véritable dépression pour moi. Je ne comprenais pas ce qui
+                            s'était passé. Mon cœur était perdu, et j'avais l'impression que tout ce que nous avions
+                            commencé s'était écroulé en un instant.</p>
+                    </div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-card">
+                        <span class="tl-date">Aujourd'hui</span>
+                        <h3>Toujours plus amoureux</h3>
+                        <p>Aujourd'hui, une année de plus s'ajoute à ta vie — et à la mienne, une raison de plus de
+                            t'aimer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 4. GALERIE — 5 PHOTOS ============ -->
+        <section id="galerie" class="section-pad">
+            <div class="eyebrow reveal">Chapitre II</div>
+            <h2 class="section-title reveal">Nos plus beaux instants</h2>
+            <p class="section-sub reveal">Cinq images, cinq raisons de fondre à nouveau</p>
+            <div class="gallery-grid">
+
+                <div class="photo-card reveal zoom">
+                    <div class="photo-frame">
+                        <img src="1.jpeg" alt="Ma photo préférée" onerror="this.replaceWith(makeFallback('❤️'))">
+                    </div>
+                    <div class="photo-caption">
+                        <span class="photo-tag">Mon coup de cœur</span>
+                        <h3>La photo que j'aime le plus</h3>
+                        <p>Celle que je regarde encore et encore, celle qui résume à elle seule tout ce que tu es pour
+                            moi.</p>
+                    </div>
+                </div>
+
+                <div class="photo-card reveal zoom">
+                    <div class="photo-frame">
+                        <img src="2.jpeg" alt="Celle qui me fait retomber amoureux"
+                            onerror="this.replaceWith(makeFallback('💘'))">
+                    </div>
+                    <div class="photo-caption">
+                        <span class="photo-tag">Coup de foudre, encore</span>
+                        <h3>Celle qui me fait retomber amoureux de toi</h3>
+                        <p>À chaque fois que je la vois, mon cœur bat comme au premier jour.</p>
+                    </div>
+                </div>
+
+                <div class="photo-card reveal zoom">
+                    <div class="photo-frame">
+                        <img src="3.jpeg" alt="Celle qui me rappelle nos meilleurs moments"
+                            onerror="this.replaceWith(makeFallback('✨'))">
+                    </div>
+                    <div class="photo-caption">
+                        <span class="photo-tag">Souvenir en or</span>
+                        <h3>Celle qui me rappelle un de nos meilleurs moments</h3>
+                        <p>Un simple regard sur cette image, et je revis ce jour tout entier.</p>
+                    </div>
+                </div>
+
+                <div class="photo-card reveal zoom">
+                    <div class="photo-frame">
+                        <img src="4.jpeg" alt="Ma photo préférée" onerror="this.replaceWith(makeFallback('❤️'))">
+                    </div>
+                    <div class="photo-caption">
+                        <span class="photo-tag">Mon autre coup de cœur</span>
+                        <h3>La photo que j'aime le plus</h3>
+                        <p>Celle-là aussi, je ne me lasse jamais de la regarder - tu es belle sous toutes les lumières.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="photo-card reveal zoom">
+                    <div class="photo-frame">
+                        <img src="5.jpeg" alt="Celle qui me rend jaloux" onerror="this.replaceWith(makeFallback('😏'))">
+                    </div>
+                    <div class="photo-caption">
+                        <span class="photo-tag">Trop jaloux et enervé</span>
+                        <h3>Celle qui m'énerve… et me donne la rageeeeee 😤</h3>
+                        <p>Oui… il faut que je l'avoue.
+
+                            Il y a une chose qui m'énerve énormément : ton meilleur ami.
+
+                            À chaque fois que je vous vois ensemble, je ressens une grande pointe de jalousie. Surtout
+                            quand tu sors avec lui, parfois même à 2 heures du matin, et encore plus quand il est
+                            disponible précisément au moment où il y a un peu de froid entre nous.
+
+                            Je sais que c'est ton meilleur ami et je respecte votre amitié. Mais mon petit cœur de
+                            amoureux, lui, n'est pas toujours raisonnable. Il se met à imaginer mille scénarios et il me
+                            donne une de ces rages… 
+
+                            Au fond, ce n'est pas contre toi. C'est simplement parce que je t'aime tellement que
+                            j'aimerais parfois être la personne avec qui tu partages tous ces moments.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============ 5. COMPTEUR D'AMOUR ============ -->
+        <section id="compteur" class="section-pad">
+            <div class="eyebrow reveal" style="color:var(--or-light)">Chapitre III</div>
+            <h2 class="section-title reveal">Notre compteur d'amour</h2>
+            <p class="section-sub reveal">Depuis le jour où notre histoire a commencé</p>
+            <!-- 📅 Change la date ci-dessous (AAAA-MM-JJTHH:MM:SS) pour votre vraie date de rencontre -->
+            <div class="counter-grid reveal" id="counter" data-start="2024-07-24T00:00:00">
+                <div class="counter-box">
+                    <div class="counter-heart">❤</div>
+                    <div class="counter-num" id="c-days">0</div>
+                    <div class="counter-label">Jours</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-heart">❤</div>
+                    <div class="counter-num" id="c-hours">0</div>
+                    <div class="counter-label">Heures</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-heart">❤</div>
+                    <div class="counter-num" id="c-min">0</div>
+                    <div class="counter-label">Minutes</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-heart">❤</div>
+                    <div class="counter-num" id="c-sec">0</div>
+                    <div class="counter-label">Secondes</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 6. LETTRE D'AMOUR ============ -->
+        <section id="lettre" class="section-pad">
+            <div class="eyebrow reveal">Chapitre IV</div>
+            <h2 class="section-title reveal">Une lettre pour toi</h2>
+            <p class="section-sub reveal">Clique sur l'enveloppe pour l'ouvrir</p>
+            <div class="envelope-wrap reveal">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-seal"><svg viewBox="0 0 32 29" fill="currentColor">
+                            <path
+                                d="M23.6 0c-3 0-5.9 1.6-7.6 4.2C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.7 0 8.4c0 8 10 14.6 14.9 18.9.6.5 1.6.5 2.2 0C22 23 32 16.4 32 8.4 32 3.7 28.2 0 23.6 0z" />
+                        </svg></div>
+                    <div class="envelope-hint">Clique pour ouvrir la lettre</div>
+                    <div class="letter-paper">
+                        <div class="letter-text" id="letter-text"></div>
+                        <div class="letter-signature script" id="letter-sign">Jules SOZEHOUE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 7. CIEL ÉTOILÉ ============ -->
+        <section id="ciel" class="section-pad">
+            <div class="eyebrow reveal" style="color:var(--or)">Chapitre V</div>
+            <h2 class="section-title reveal">Notre ciel étoilé</h2>
+            <p class="section-sub reveal">Clique sur une étoile pour découvrir un message</p>
+            <div id="star-field"></div>
+        </section>
+
+        <!-- ============ 8. ARBRE DE NOTRE AMOUR ============ -->
+        <section id="arbre" class="section-pad">
+            <div class="eyebrow reveal">Chapitre VI</div>
+            <h2 class="section-title reveal">L'arbre de notre amour</h2>
+            <p class="section-sub reveal">Chaque feuille cache un souvenir — clique dessus</p>
+            <div class="tree-wrap reveal">
+                <div class="tree-trunk"></div>
+                <div class="tree-canopy" id="tree-canopy"></div>
+            </div>
+            <div class="tree-msg" id="tree-msg">Clique sur un cœur dans les branches ✨</div>
+        </section>
+
+        <!-- ============ 9. LIVRE INTERACTIF ============ -->
+        <section id="livre" class="section-pad">
+            <div class="eyebrow reveal">Chapitre VII</div>
+            <h2 class="section-title reveal">Le livre de nos souvenirs</h2>
+            <p class="section-sub reveal">Tourne les pages, une à une</p>
+            <div class="book-wrap reveal">
+                <div class="book" id="book"></div>
+                <div class="book-nav">
+                    <button id="book-prev" aria-label="Page précédente">‹</button>
+                    <button id="book-next" aria-label="Page suivante">›</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 10. 100 RAISONS ============ -->
+        <section id="raisons" class="section-pad">
+            <div class="eyebrow reveal">Chapitre VIII</div>
+            <h2 class="section-title reveal">100 raisons de t'aimer</h2>
+            <p class="section-sub reveal">Retourne chaque carte, une par une</p>
+            <div class="reasons-grid" id="reasons-grid"></div>
+        </section>
+
+        <!-- ============ 11. SURPRISE ============ -->
+        <section id="surprise">
+            <div class="eyebrow reveal">Dernier chapitre</div>
+            <h2 class="section-title reveal">Une dernière surprise pour toi</h2>
+            <button id="surprise-btn" class="btn reveal">❤️ Clique ici ❤️</button>
+            <p id="surprise-message">« Je t'aimerai aujourd'hui, demain, et pour toujours. »</p>
+        </section>
+
+        <!-- ============ 12. FINALE ============ -->
+        <section id="finale">
+            <div id="finale-stars"></div>
+            <div class="moon"></div>
+            <div id="finale-text">Merci d'exister, Perline ❤️</div>
+            <div id="finale-sub">Bon anniversaire, mon amour.</div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span class="script">Avec tout mon amour…</span>
+        <p>Jules SOZEHOUE ❤️</p>
+    </footer>
+
+    <canvas class="confetti-canvas" id="confetti-canvas"></canvas>
+    <canvas class="fw-canvas" id="fw-canvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script>
+        /* ============================================================
+           UTILITAIRES
+           ============================================================ */
+        function makeFallback(icon) {
+            const d = document.createElement('div');
+            d.className = 'photo-fallback';
+            d.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 6l1.5-2.4h5L16 6"/></svg>
+  <span>Ajoute ta photo ici<br>(ex : ${icon} ${'photoX.jpg'})</span>`;
+            return d;
+        }
+
+        /* Curseur personnalisé */
+        const cursor = document.getElementById('cursor');
+        window.addEventListener('pointermove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursor.style.opacity = 1;
+        });
+        window.addEventListener('pointerdown', () => cursor.style.transform = 'translate(-50%,-50%) scale(.7)');
+        window.addEventListener('pointerup', () => cursor.style.transform = 'translate(-50%,-50%) scale(1)');
+
+        /* ============================================================
+           0. CODE D'ACCÈS
+           ============================================================ */
+        const ACCESS_CODE = "02082005";
+        const gate = document.getElementById('gate');
+        const gateForm = document.getElementById('gate-form');
+        const gateInput = document.getElementById('gate-input');
+        const gateError = document.getElementById('gate-error');
+
+        gateForm.addEventListener('submit', e => {
+            e.preventDefault();
+            if (gateInput.value.trim() === ACCESS_CODE) {
+                gate.classList.add('hidden');
+                sessionStorage.setItem('notre_histoire_unlocked', '1');
+                startLoader();
+            } else {
+                gateError.classList.add('show');
+                gateInput.value = '';
+                gate.querySelector('.gate-heart').style.animation = 'none';
+                requestAnimationFrame(() => gate.querySelector('.gate-heart').style.animation = 'pulseHeart 2.4s ease-in-out infinite');
+                setTimeout(() => gateError.classList.remove('show'), 2200);
+            }
+        });
+
+        /* Si déjà déverrouillé pendant cette session, on saute l'écran code */
+        if (sessionStorage.getItem('notre_histoire_unlocked') === '1') {
+            gate.classList.add('hidden');
+        }
+
+        /* ============================================================
+           1. CHARGEMENT — barre de progression puis "rideau"
+           ============================================================ */
+        const loader = document.getElementById('loader');
+        const loaderBar = document.getElementById('loader-bar');
+        const loaderPct = document.getElementById('loader-pct');
+        let loaderStarted = false;
+
+        function startLoader() {
+            if (loaderStarted) return;
+            loaderStarted = true;
+            let p = 0;
+            const t = setInterval(() => {
+                p += Math.random() * 14 + 6;
+                if (p >= 100) {
+                    p = 100;
+                    clearInterval(t);
+                    setTimeout(() => {
+                        loader.classList.add('open');
+                        initSiteAfterLoad();
+                    }, 400);
+                }
+                loaderBar.style.width = p + '%';
+                loaderPct.textContent = Math.floor(p) + '%';
+            }, 260);
+        }
+        /* Si déjà déverrouillé (retour de session) on démarre direct */
+        if (sessionStorage.getItem('notre_histoire_unlocked') === '1') { startLoader(); }
+
+        /* ============================================================
+           EFFETS AMBIANTS — pétales, cœurs, papillons, étincelles
+           ============================================================ */
+        const fxLayer = document.getElementById('fx-layer');
+        function spawnPetal() {
+            const el = document.createElement('div');
+            el.className = 'petal';
+            el.textContent = ['🌸', '🌹', '❀'][Math.floor(Math.random() * 3)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (12 + Math.random() * 14) + 'px';
+            el.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+            el.style.animationDuration = (8 + Math.random() * 8) + 's';
+            fxLayer.appendChild(el);
+            setTimeout(() => el.remove(), 17000);
+        }
+        function spawnHeart() {
+            const el = document.createElement('div');
+            el.className = 'heart-float';
+            el.textContent = '❤';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (10 + Math.random() * 14) + 'px';
+            el.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+            el.style.animationDuration = (9 + Math.random() * 7) + 's';
+            fxLayer.appendChild(el);
+            setTimeout(() => el.remove(), 17000);
+        }
+        function spawnButterfly() {
+            const el = document.createElement('div');
+            el.className = 'butterfly';
+            el.textContent = '🦋';
+            el.style.left = Math.random() * 90 + 'vw';
+            el.style.top = Math.random() * 70 + 'vh';
+            el.style.animationDuration = (5 + Math.random() * 4) + 's';
+            fxLayer.appendChild(el);
+            setTimeout(() => el.remove(), 12000);
+        }
+        function spawnSpark() {
+            const el = document.createElement('div');
+            el.className = 'spark';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = Math.random() * 100 + 'vh';
+            el.style.animationDuration = (2 + Math.random() * 3) + 's';
+            fxLayer.appendChild(el);
+            setTimeout(() => el.remove(), 6000);
+        }
+        setInterval(spawnPetal, 700);
+        setInterval(spawnHeart, 1100);
+        setInterval(spawnButterfly, 2600);
+        setInterval(spawnSpark, 500);
+
+        /* ============================================================
+           MUSIQUE
+           ============================================================ */
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+        musicBtn.addEventListener('click', () => {
+            if (music.paused) {
+                music.play().catch(() => { });
+                musicBtn.classList.remove('paused');
+            } else {
+                music.pause();
+                musicBtn.classList.add('paused');
+            }
+        });
+
+        /* ============================================================
+           RÉVÉLATIONS AU DÉFILEMENT
+           ============================================================ */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+        }, { threshold: .18 });
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transitionDelay = (i % 4) * 0.08 + 's';
+            revealObserver.observe(el);
+        });
+
+        /* ============================================================
+           HERO — texte animé
+           ============================================================ */
+        const heroText = "Aujourd'hui est le plus beau jour de l'année…\nCar la femme qui illumine ma vie célèbre une année de plus.";
+        const heroTarget = document.getElementById('hero-typed');
+        (function typeHero() {
+            let i = 0;
+            function step() {
+                if (i <= heroText.length) {
+                    heroTarget.innerHTML = heroText.slice(0, i).replace('\n', '<br>') + '<span class="letter-cursor">&nbsp;</span>';
+                    i++;
+                    setTimeout(step, 28);
+                } else {
+                    heroTarget.innerHTML = heroText.replace('\n', '<br>');
+                }
+            }
+            setTimeout(step, 1600);
+        })();
+
+        /* ============================================================
+           5. COMPTEUR D'AMOUR
+           ============================================================ */
+        (function counter() {
+            const box = document.getElementById('counter');
+            const start = new Date(box.dataset.start).getTime();
+            const days = document.getElementById('c-days'), hours = document.getElementById('c-hours'),
+                min = document.getElementById('c-min'), sec = document.getElementById('c-sec');
+            function tick() {
+                const now = Date.now();
+                let diff = Math.max(0, now - start);
+                const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+                const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+                const m = Math.floor(diff / 60000); diff -= m * 60000;
+                const s = Math.floor(diff / 1000);
+                days.textContent = d; hours.textContent = String(h).padStart(2, '0');
+                min.textContent = String(m).padStart(2, '0'); sec.textContent = String(s).padStart(2, '0');
+            }
+            tick(); setInterval(tick, 1000);
+        })();
+
+        /* ============================================================
+           6. LETTRE D'AMOUR
+           ============================================================ */
+        const envelope = document.getElementById('envelope');
+        const letterTextEl = document.getElementById('letter-text');
+        const letterSign = document.getElementById('letter-sign');
+        const letterContent = `Ma Perline,
+
+Je voulais t'écrire ces quelques mots pour que tu n'oublies jamais à quel point tu comptes pour moi.
+
+Tu es la personne qui rend chaque jour plus léger, chaque rire plus vrai, chaque projet plus beau parce que tu es à mes côtés.
+
+Aujourd'hui, je célèbre ton année de plus — mais surtout, je célèbre la chance immense que j'ai de t'aimer et d'être aimé par toi.
+
+Merci d'être exactement qui tu es.`;
+        let letterOpened = false;
+        envelope.addEventListener('click', () => {
+            if (letterOpened) return;
+            letterOpened = true;
+            envelope.classList.add('open');
+            let i = 0;
+            function step() {
+                if (i <= letterContent.length) {
+                    letterTextEl.innerHTML = letterContent.slice(0, i) + '<span class="letter-cursor">&nbsp;</span>';
+                    i++;
+                    setTimeout(step, 22);
+                } else {
+                    letterTextEl.textContent = letterContent;
+                    letterSign.classList.add('show');
+                }
+            }
+            setTimeout(step, 900);
+        });
+
+        /* ============================================================
+           7. CIEL ÉTOILÉ — 50 étoiles cliquables
+           ============================================================ */
+        const starMessages = [
+            "Tu es la plus belle chose qui me soit arrivée.",
+            "Chaque jour à tes côtés est un cadeau.",
+            "Ton sourire est mon endroit préféré au monde.",
+            "Je t'aime un peu plus chaque matin.",
+            "Avec toi, même les jours gris sont lumineux.",
+            "Tu es mon rêve devenu réalité.",
+            "Ta main dans la mienne, tout devient plus simple.",
+            "Je remercie la vie de t'avoir mise sur mon chemin.",
+            "Tu es ma plus belle aventure.",
+            "Rien n'est plus doux que ta présence.",
+            "Tu illumines chacune de mes journées.",
+            "Je choisirais toujours toi, encore et encore.",
+            "Ton rire est ma mélodie préférée.",
+            "Avec toi, j'ai trouvé mon foyer.",
+            "Tu rends tout plus beau, simplement en étant là."
+        ];
+        const starField = document.getElementById('star-field');
+        const starMsgEl = document.createElement('div');
+        starMsgEl.className = 'star-msg';
+        document.body.appendChild(starMsgEl);
+        for (let i = 0; i < 50; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            s.style.left = Math.random() * 98 + '%';
+            s.style.top = Math.random() * 98 + '%';
+            const size = 4 + Math.random() * 7;
+            s.style.width = s.style.height = size + 'px';
+            s.style.animationDuration = (2 + Math.random() * 3) + 's';
+            s.dataset.msg = starMessages[i % starMessages.length];
+            s.addEventListener('click', (e) => {
+                starMsgEl.textContent = s.dataset.msg;
+                const rect = s.getBoundingClientRect();
+                let left = rect.left + rect.width / 2 - 130;
+                left = Math.max(12, Math.min(window.innerWidth - 272, left));
+                starMsgEl.style.left = left + 'px';
+                starMsgEl.style.top = Math.max(12, rect.top - 90) + 'px';
+                starMsgEl.classList.add('show');
+                clearTimeout(starMsgEl._t);
+                starMsgEl._t = setTimeout(() => starMsgEl.classList.remove('show'), 3200);
+            });
+            starField.appendChild(s);
+        }
+
+        /* ============================================================
+           8. ARBRE DE NOTRE AMOUR — feuilles-cœurs cliquables
+           ============================================================ */
+        const treeMemories = [
+            "Notre premier voyage ensemble.",
+            "Le jour où tu as ri aux éclats jusqu'aux larmes.",
+            "Notre première danse, maladroite et parfaite.",
+            "Le petit-déjeuner improvisé un dimanche pluvieux.",
+            "La fois où on s'est perdus et où on a adoré ça.",
+            "Ton regard le jour de notre rencontre.",
+            "Une soirée entière à ne rien faire, juste être ensemble.",
+            "Le message qui m'a fait sourire toute la journée.",
+            "Notre chanson, celle qu'on écoute en voiture.",
+            "Le jour où tu as pris soin de moi sans rien demander en retour."
+        ];
+        const canopy = document.getElementById('tree-canopy');
+        const treeMsg = document.getElementById('tree-msg');
+        for (let i = 0; i < 10; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'leaf-heart';
+            heart.innerHTML = '<svg viewBox="0 0 32 29" fill="currentColor"><path d="M23.6 0c-3 0-5.9 1.6-7.6 4.2C14.3 1.6 11.4 0 8.4 0 3.8 0 0 3.7 0 8.4c0 8 10 14.6 14.9 18.9.6.5 1.6.5 2.2 0C22 23 32 16.4 32 8.4 32 3.7 28.2 0 23.6 0z"/></svg>';
+            const angle = (i / 10) * Math.PI * 2;
+            const rx = 150 + Math.random() * 40, ry = 110 + Math.random() * 60;
+            const cx = 210 + Math.cos(angle) * rx * 0.85;
+            const cy = 170 + Math.sin(angle) * ry * 0.6 - 40;
+            heart.style.left = cx + 'px';
+            heart.style.top = Math.max(0, cy) + 'px';
+            heart.style.animationDelay = (Math.random() * 2) + 's';
+            heart.dataset.msg = treeMemories[i];
+            heart.addEventListener('click', () => {
+                treeMsg.textContent = heart.dataset.msg;
+                treeMsg.classList.remove('show');
+                void treeMsg.offsetWidth;
+                treeMsg.classList.add('show');
+            });
+            canopy.appendChild(heart);
+        }
+
+        /* ============================================================
+           9. LIVRE INTERACTIF
+           ============================================================ */
+        const bookPages = [
+            { title: "Page 1", text: "Il était une fois deux personnes qui allaient écrire, sans le savoir, la plus belle histoire de leur vie." },
+            { title: "Page 2", text: "Un souvenir à personnaliser : le jour, le lieu, ce que tu as ressenti la première fois que tu l'as vue." },
+            { title: "Page 3", text: "Les petits riens du quotidien qui, mis bout à bout, sont devenus l'essentiel." },
+            { title: "Page 4", text: "Les rires, les silences complices, les projets murmurés à deux." },
+            { title: "Page 5", text: "Et aujourd'hui, une page de plus s'écrit — la plus belle, celle de son anniversaire." }
+        ];
+        const book = document.getElementById('book');
+        let currentPage = 0;
+        bookPages.forEach((p, i) => {
+            const page = document.createElement('div');
+            page.className = 'book-page';
+            page.style.zIndex = bookPages.length - i;
+            page.innerHTML = `<h3>${p.title}</h3><p>${p.text}</p><span class="page-num">${i + 1} / ${bookPages.length}</span>`;
+            book.appendChild(page);
+        });
+        const pages = Array.from(book.children);
+        function renderBook() {
+            pages.forEach((pg, i) => {
+                pg.style.transform = i < currentPage ? 'rotateY(-170deg)' : 'rotateY(0deg)';
+                pg.style.zIndex = i < currentPage ? i : pages.length - i;
+            });
+            document.getElementById('book-prev').disabled = currentPage === 0;
+            document.getElementById('book-next').disabled = currentPage === pages.length;
+        }
+        document.getElementById('book-next').addEventListener('click', () => { if (currentPage < pages.length) { currentPage++; renderBook(); } });
+        document.getElementById('book-prev').addEventListener('click', () => { if (currentPage > 0) { currentPage--; renderBook(); } });
+        renderBook();
+
+        /* ============================================================
+           10. 100 RAISONS DE T'AIMER
+           ============================================================ */
+        const reasonsBase = [
+            "Parce que ton sourire efface tous mes soucis.",
+            "Parce que tu crois en moi même quand j'en doute.",
+            "Parce que tu es la première personne à qui je pense au réveil.",
+            "Parce que ta voix me rassure instantanément.",
+            "Parce que tu sais me faire rire dans les pires moments.",
+            "Parce que tu es d'une force tranquille qui m'inspire.",
+            "Parce que tu prends soin de moi sans jamais rien demander.",
+            "Parce que tes petites attentions valent tous les grands discours.",
+            "Parce que tu es belle au naturel, sans artifice.",
+            "Parce que tu es ma meilleure amie autant que mon amour.",
+            "Parce que tu m'écoutes vraiment, pas juste par politesse.",
+            "Parce que ta patience avec moi n'a pas de limite.",
+            "Parce que tu danses dans la cuisine sans te soucier du regard des autres.",
+            "Parce que tu sais transformer un mauvais jour en bon souvenir.",
+            "Parce que ton parfum me rappelle la maison.",
+            "Parce que tu es généreuse, même quand tu n'as pas grand-chose.",
+            "Parce que tu me pousses à devenir une meilleure version de moi.",
+            "Parce que tes mains dans les miennes, tout va bien.",
+            "Parce que tu es fidèle à toi-même en toutes circonstances.",
+            "Parce que tu sais pardonner sans rancune.",
+            "Parce que tu es curieuse et que tu aimes apprendre.",
+            "Parce que tu prends le temps de comprendre avant de juger.",
+            "Parce que ton regard sur moi n'a jamais changé.",
+            "Parce que tu es courageuse face aux épreuves.",
+            "Parce que tu sais rire de toi-même.",
+            "Parce que tu es douce avec ceux qui t'entourent.",
+            "Parce que tu rends notre maison chaleureuse.",
+            "Parce que tu es honnête, même quand c'est difficile.",
+            "Parce que tu célèbres mes petites victoires comme les grandes.",
+            "Parce que tu es une mère/une amie/une confidente extraordinaire.",
+            "Parce que tu sais transformer une routine en aventure.",
+            "Parce que ta créativité m'étonne toujours.",
+            "Parce que tu es passionnée par ce que tu fais.",
+            "Parce que tu me soutiens dans tous mes projets.",
+            "Parce que tu es tendre, même quand tu es fatiguée.",
+            "Parce que tu aimes les gens sincèrement.",
+            "Parce que tu es toujours toi, peu importe la compagnie.",
+            "Parce que tu sais garder le silence quand il le faut.",
+            "Parce que tu me surprends encore après toutes ces années.",
+            "Parce que tu es la personne la plus attentionnée que je connaisse.",
+            "Parce que ton énergie est contagieuse.",
+            "Parce que tu es fière de moi, et ça se voit.",
+            "Parce que tu sais dire les mots qu'il faut au bon moment.",
+            "Parce que tu es belle quand tu dors, encore plus quand tu ris.",
+            "Parce que tu prends soin de notre famille avec tant d'amour.",
+            "Parce que tu es toujours partante pour de nouvelles aventures.",
+            "Parce que tu me rends meilleur, simplement en existant.",
+            "Parce que tes yeux racontent tout ce que tu ressens.",
+            "Parce que tu es patiente avec mes défauts.",
+            "Parce que tu sais transformer un repas simple en moment magique.",
+            "Parce que tu es loyale envers ceux que tu aimes.",
+            "Parce que tu m'apprends chaque jour un peu plus sur l'amour.",
+            "Parce que tu es à la fois forte et douce.",
+            "Parce que tu sais me calmer d'un seul mot.",
+            "Parce que ton humour me surprend toujours.",
+            "Parce que tu es fidèle à tes valeurs.",
+            "Parce que tu sais faire de chaque anniversaire un souvenir unique.",
+            "Parce que tu es ma personne préférée sur cette terre.",
+            "Parce que tu m'as choisi, et que tu me choisis encore chaque jour.",
+            "Parce que je t'aime, tout simplement — et ça suffit à remplir cent raisons de plus."
+        ];
+        function buildReasons(target = 100) {
+            const arr = [];
+            for (let i = 0; i < target; i++) { arr.push(reasonsBase[i % reasonsBase.length]); }
+            return arr;
+        }
+        const reasonsGrid = document.getElementById('reasons-grid');
+        buildReasons(100).forEach((text, i) => {
+            const card = document.createElement('div');
+            card.className = 'reason-card';
+            card.innerHTML = `
+    <div class="reason-inner">
+      <div class="reason-face reason-front"><div class="num">${i + 1}</div><span>Retourne-moi</span></div>
+      <div class="reason-face reason-back">${text}</div>
+    </div>`;
+            card.addEventListener('click', () => card.classList.toggle('flipped'));
+            reasonsGrid.appendChild(card);
+        });
+        /* Révélation progressive à l'apparition */
+        const reasonObserver = new IntersectionObserver((entries) => {
+            entries.forEach((e, idx) => {
+                if (e.isIntersecting) {
+                    setTimeout(() => { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; }, idx * 15);
+                    reasonObserver.unobserve(e.target);
+                }
+            });
+        }, { threshold: .1 });
+        document.querySelectorAll('.reason-card').forEach(c => {
+            c.style.opacity = 0; c.style.transform = 'translateY(24px)';
+            c.style.transition = 'opacity .6s ease, transform .6s ease';
+            reasonObserver.observe(c);
+        });
+
+        /* ============================================================
+           11. SURPRISE — confettis, feu d'artifice, pluie de cœurs
+           ============================================================ */
+        const surpriseBtn = document.getElementById('surprise-btn');
+        const surpriseMsg = document.getElementById('surprise-message');
+        surpriseBtn.addEventListener('click', () => {
+            launchConfetti();
+            launchFireworks();
+            heartRain();
+            music.muted = false; music.play().catch(() => { });
+            musicBtn.classList.remove('paused');
+            surpriseMsg.classList.remove('show');
+            void surpriseMsg.offsetWidth; /* reset transition so it replays each click */
+            setTimeout(() => surpriseMsg.classList.add('show'), 400);
+        });
+        function launchConfetti() {
+            const duration = 3000;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 6, angle: 60, spread: 70, origin: { x: 0 }, colors: ['#d4af37', '#6b0f1a', '#f3c9cf'] });
+                confetti({ particleCount: 6, angle: 120, spread: 70, origin: { x: 1 }, colors: ['#d4af37', '#6b0f1a', '#f3c9cf'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            })();
+            confetti({ particleCount: 150, spread: 100, origin: { y: .5 }, colors: ['#d4af37', '#6b0f1a', '#f3c9cf', '#fff9f4'] });
+        }
+        function launchFireworks() {
+            const canvas = document.getElementById('fw-canvas');
+            canvas.width = innerWidth; canvas.height = innerHeight;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            function burst(x, y) {
+                const colors = ['#d4af37', '#e2a3ac', '#6b0f1a', '#fff9f4'];
+                for (let i = 0; i < 60; i++) {
+                    const angle = (Math.PI * 2 * i) / 60;
+                    const speed = 2 + Math.random() * 3;
+                    particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 60, color: colors[i % colors.length] });
+                }
+            }
+            let bursts = 0;
+            const burstInterval = setInterval(() => {
+                burst(Math.random() * canvas.width * .7 + canvas.width * .15, Math.random() * canvas.height * .4 + canvas.height * .15);
+                bursts++;
+                if (bursts >= 5) clearInterval(burstInterval);
+            }, 500);
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.life--;
+                    ctx.globalAlpha = Math.max(p.life / 60, 0);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2); ctx.fill();
+                });
+                particles = particles.filter(p => p.life > 0);
+                ctx.globalAlpha = 1;
+                if (particles.length > 0 || bursts < 5) requestAnimationFrame(animate);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            animate();
+        }
+        function heartRain() {
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.textContent = '❤';
+                    h.style.cssText = `position:fixed;top:-30px;left:${Math.random() * 100}vw;font-size:${14 + Math.random() * 18}px;
+        color:${['#6b0f1a', '#d4af37', '#e2a3ac'][i % 3]};z-index:9500;pointer-events:none;
+        animation:fall ${3 + Math.random() * 2}s linear forwards;`;
+                    h.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+                    document.body.appendChild(h);
+                    setTimeout(() => h.remove(), 5200);
+                }, i * 80);
+            }
+        }
+
+        /* ============================================================
+           12. FINALE — étoiles qui dessinent un cœur
+           ============================================================ */
+        function initFinale() {
+            const wrap = document.getElementById('finale-stars');
+            const w = wrap.clientWidth || window.innerWidth;
+            const h = wrap.clientHeight || window.innerHeight;
+            /* étoiles aléatoires d'ambiance */
+            for (let i = 0; i < 70; i++) {
+                const s = document.createElement('div');
+                s.className = 'f-star';
+                s.style.left = Math.random() * 100 + '%';
+                s.style.top = Math.random() * 100 + '%';
+                s.style.animationDelay = (Math.random() * 2) + 's';
+                wrap.appendChild(s);
+            }
+            /* cœur dessiné par des étoiles (équation paramétrique) */
+            const cx = w / 2, cy = h / 2 * 0.85, scale = Math.min(w, h) / 34;
+            for (let t = 0; t < Math.PI * 2; t += 0.09) {
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+                const s = document.createElement('div');
+                s.className = 'f-star';
+                s.style.left = (cx + x * scale) + 'px';
+                s.style.top = (cy - y * scale) + 'px';
+                s.style.width = '6px'; s.style.height = '6px';
+                s.style.animationDelay = (1.6 + Math.random() * .8) + 's';
+                wrap.appendChild(s);
+            }
+        }
+
+        /* ============================================================
+           Initialisation après l'ouverture du chargement
+           ============================================================ */
+        function initSiteAfterLoad() {
+            initFinale();
+            music.play().catch(() => { /* lecture auto bloquée : le bouton musique reste disponible */ });
+            musicBtn.classList.remove('paused');
+        }
+        /* Si l'utilisateur revient dans la session et saute le loader, on initialise quand même */
+        if (sessionStorage.getItem('notre_histoire_unlocked') === '1') {
+            setTimeout(() => { if (document.getElementById('finale-stars').children.length === 0) initFinale(); }, 3500);
+        }
+    </script>
+</body>
+
+</html>
